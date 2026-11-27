@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Lensa Nostalgia — Rental Kamera Digicam</title>
+  <?!= include('style'); ?>
+</head>
+<body>
+
+  <!-- STRUKTUR SEMANTIK: HEADER & NAVIGASI PORTOFOLIO -->
+  <header>
+    <div class="nav-container">
+      <a href="#beranda" class="brand">Lensa<span>Nostalgia</span>.cam</a>
+      <nav aria-label="Navigasi Utama">
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#kamera">Kamera</a></li>
+          <li><a href="#syarat">Syarat &amp; Ketentuan</a></li>
+          <li><a href="#pembayaran">Pembayaran</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- STRUKTUR SEMANTIK: MAIN -->
+  <main>
+
+    <!-- 1. BERANDA / PENGENALAN -->
+    <section id="beranda">
+      <div class="hero-box">
+        <span class="badge-vintage">Est. 2006 • Analog Digital Vibe</span>
+        <h1>Abadikan Momen Hangat dengan Kamera Digicam Vintage</h1>
+        <p class="hero-desc">
+          Selamat datang di <strong>Lensa Nostalgia</strong>. Kami menyewakan kamera saku digital klasik (CCD &amp; CMOS lawas) dengan hasil warna hangat khas tahun 2000-an. Praktis dibawa nongkrong, konser, maupun liburan tanpa perlu repot mengatur lensa.
+        </p>
+        <a href="#kamera" class="btn-cta">Pilih Kamera Sekarang</a>
+      </div>
+    </section>
+
+    <!-- 2. PILIHAN KAMERA DIGICAM (DESAIN KARTU SESUAI REFERENSI) -->
+    <section id="kamera">
+      <h2>Pilihan Kamera Digicam</h2>
+      <p class="section-subtitle">Pilih unit kamera beserta paket kelengkapannya, lalu klik tombol Tambah untuk mengisi formulir booking otomatis.</p>
+
+      <div class="camera-grid">
+
+        <!-- KARTU 1 -->
+        <article class="camera-card" data-kamera="Sony Cyber-shot DSC-W830" data-harga="65000">
+          <div>
+            <div class="card-handle"></div>
+            <div class="camera-img-box">
+              <!-- Ilustrasi SVG Digicam Vintage -->
+              <svg viewBox="0 0 240 150" aria-label="Sony Cyber-shot DSC-W830">
+                <rect x="25" y="25" width="190" height="105" rx="16" fill="#d8cfc4" stroke="#3b312b" stroke-width="4"/>
+                <rect x="35" y="35" width="170" height="85" rx="10" fill="#ebe4db"/>
+                <rect x="155" y="15" width="36" height="10" rx="4" fill="#8c7d70"/>
+                <rect x="45" y="45" width="32" height="16" rx="4" fill="#2b211b"/>
+                <circle cx="130" cy="78" r="36" fill="#2b211b" stroke="#a69788" stroke-width="5"/>
+                <circle cx="130" cy="78" r="24" fill="#17120f" stroke="#c3936b" stroke-width="2"/>
+                <circle cx="122" cy="70" r="6" fill="rgba(255,255,255,0.35)"/>
+                <text x="45" y="108" font-family="sans-serif" font-size="10" font-weight="bold" fill="#3b312b">SONY 20.1MP</text>
+              </svg>
+            </div>
+            <p class="camera-category">DIGICAM COMPACT</p>
+            <p class="camera-title">Sony Cyber-shot DSC-W830</p>
+            <p class="camera-spec">20.1 MP • 8x Optical Zoom • Tone Kulit Hangat</p>
+            <p class="camera-price">Rp65.000 / hari</p>
+            <div class="camera-note-box">
+              Sudah termasuk baterai penuh, strap pergelangan tangan, dan pouch pelindung.
+            </div>
+            <span class="option-label">Paket Kelengkapan</span>
+            <div class="pill-group">
+              <button type="button" class="pill-btn active" data-paket="Unit Only" data-extra="0" onclick="pilihPaket(this)">Unit Only</button>
+              <button type="button" class="pill-btn" data-paket="Fullset + Memory &amp; Card Reader" data-extra="15000" onclick="pilihPaket(this)">Fullset (+15rb)</button>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-cancel-card" onclick="resetPilihan()">Batal</button>
+            <button type="button" class="btn-select-card" onclick="pilihKamera(this)">Tambah • Rp65.000</button>
+          </div>
+        </article>
+
+        <!-- KARTU 2 -->
+        <article class="camera-card" data-kamera="Canon IXUS 185 Vintage" data-harga="70000">
+          <div>
+            <div class="card-handle"></div>
+            <div class="camera-img-box">
+              <svg viewBox="0 0 240 150" aria-label="Canon IXUS 185 Vintage">
+                <rect x="25" y="25" width="190" height="105" rx="18" fill="#8c4a32" stroke="#2b211b" stroke-width="4"/>
+                <rect x="155" y="15" width="36" height="10" rx="4" fill="#c3936b"/>
+                <rect x="45" y="45" width="30" height="14" rx="4" fill="#f5efe6"/>
+                <circle cx="130" cy="78" r="35" fill="#231c18" stroke="#d6c7b2" stroke-width="5"/>
+                <circle cx="130" cy="78" r="22" fill="#120e0c" stroke="#c3936b" stroke-width="2"/>
+                <circle cx="123" cy="70" r="6" fill="rgba(255,255,255,0.35)"/>
+                <text x="45" y="108" font-family="sans-serif" font-size="10" font-weight="bold" fill="#f5efe6">CANON IXUS</text>
+              </svg>
+            </div>
+            <p class="camera-category">RETRO POCKET</p>
+            <p class="camera-title">Canon IXUS 185 Vintage</p>
+            <p class="camera-spec">20.0 MP • Flash Tajam • Efek Retro Klasik</p>
+            <p class="camera-price">Rp70.000 / hari</p>
+            <div class="camera-note-box">
+              Favorit untuk foto malam dengan flash terang dan warna kontras khas 2000-an.
+            </div>
+            <span class="option-label">Paket Kelengkapan</span>
+            <div class="pill-group">
+              <button type="button" class="pill-btn active" data-paket="Unit Only" data-extra="0" onclick="pilihPaket(this)">Unit Only</button>
+              <button type="button" class="pill-btn" data-paket="Fullset + Memory &amp; Card Reader" data-extra="15000" onclick="pilihPaket(this)">Fullset (+15rb)</button>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-cancel-card" onclick="resetPilihan()">Batal</button>
+            <button type="button" class="btn-select-card" onclick="pilihKamera(this)">Tambah • Rp70.000</button>
+          </div>
+        </article>
+
+        <!-- KARTU 3 -->
+        <article class="camera-card" data-kamera="Fujifilm FinePix JZ250" data-harga="60000">
+          <div>
+            <div class="card-handle"></div>
+            <div class="camera-img-box">
+              <svg viewBox="0 0 240 150" aria-label="Fujifilm FinePix JZ250">
+                <rect x="25" y="25" width="190" height="105" rx="16" fill="#3a3532" stroke="#1c1816" stroke-width="4"/>
+                <rect x="155" y="15" width="36" height="10" rx="4" fill="#a69788"/>
+                <rect x="45" y="45" width="30" height="14" rx="4" fill="#e0d6c8"/>
+                <circle cx="130" cy="78" r="35" fill="#1c1816" stroke="#c3936b" stroke-width="4"/>
+                <circle cx="130" cy="78" r="22" fill="#0f0d0c"/>
+                <circle cx="123" cy="70" r="6" fill="rgba(255,255,255,0.35)"/>
+                <text x="45" y="108" font-family="sans-serif" font-size="10" font-weight="bold" fill="#c3936b">FUJIFILM</text>
+              </svg>
+            </div>
+            <p class="camera-category">FILM TONE SERIES</p>
+            <p class="camera-title">Fujifilm FinePix JZ250</p>
+            <p class="camera-spec">16.0 MP • Tone Kehijauan Film • Ringan</p>
+            <p class="camera-price">Rp60.000 / hari</p>
+            <div class="camera-note-box">
+              Menghasilkan nuansa warna hijau dan biru lembut ala roll film Fujicolor.
+            </div>
+            <span class="option-label">Paket Kelengkapan</span>
+            <div class="pill-group">
+              <button type="button" class="pill-btn active" data-paket="Unit Only" data-extra="0" onclick="pilihPaket(this)">Unit Only</button>
+              <button type="button" class="pill-btn" data-paket="Fullset + Memory &amp; Card Reader" data-extra="15000" onclick="pilihPaket(this)">Fullset (+15rb)</button>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-cancel-card" onclick="resetPilihan()">Batal</button>
+            <button type="button" class="btn-select-card" onclick="pilihKamera(this)">Tambah • Rp60.000</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. SYARAT & KETENTUAN PEMINJAMAN -->
+    <section id="syarat">
+      <h2>Syarat &amp; Ketentuan Peminjaman</h2>
+      <p class="section-subtitle">Harap membaca ketentuan berikut sebelum melakukan pemesanan unit kamera.</p>
+      <div class="terms-list">
+        <ol>
+          <li><strong>Identitas Jaminan:</strong> Penyewa wajib meninggalkan 1 kartu identitas asli yang masih berlaku (KTP / KTM / SIM) saat pengambilan unit.</li>
+          <li><strong>Durasi Sewa:</strong> Hitungan sewa 1 hari adalah 24 jam sejak jam pengambilan kamera. Keterlambatan pengembalian dikenakan denda Rp10.000/jam.</li>
+          <li><strong>Tanggung Jawab Unit:</strong> Segala kerusakan akibat jatuh, terkena air/hujan, atau kelalaian penggunaan menjadi tanggung jawab penuh penyewa.</li>
+          <li><strong>Pembatalan &amp; Reschedule:</strong> Pembatalan maksimal H-1 sebelum jadwal sewa. Pembayaran melalui QRIS yang sudah terkonfirmasi mengunci jadwal unit.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. FORMULIR PEMESANAN & PEMBAYARAN SIMULASI QRIS -->
+    <section id="pembayaran">
+      <h2>Formulir Sewa &amp; Pembayaran QRIS</h2>
+      <p class="section-subtitle">Lengkapi data peminjaman di bawah ini dan lakukan pembayaran melalui simulasi QRIS.</p>
+
+      <div class="booking-layout">
+        <!-- FORMULIR PESANAN (6 FIELD, 5 TIPE INPUT BERBEDA, LABEL TERHUBUNG) -->
+        <div class="form-card">
+          <form id="formSewa" novalidate>
+            <div class="form-group">
+              <label for="nama">Nama Lengkap Penyewa *</label>
+              <input type="text" id="nama" name="nama" placeholder="Contoh: Sasa" required>
+              <span class="error-msg" id="err-nama"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="telepon">Nomor WhatsApp Aktif (10–13 digit) *</label>
+              <input type="tel" id="telepon" name="telepon" placeholder="Contoh: 081234567890" required>
+              <span class="error-msg" id="err-telepon"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Alamat Email *</label>
+              <input type="email" id="email" name="email" placeholder="Contoh: sasa@email.com" required>
+              <span class="error-msg" id="err-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="kameraInput">Pilihan Kamera Digicam *</label>
+              <select id="kameraInput" name="kamera" required onchange="hitungTotal()">
+                <option value="">-- Pilih Kamera --</option>
+                <option value="Sony Cyber-shot DSC-W830" data-harga="65000">Sony Cyber-shot DSC-W830 (Rp65.000/hari)</option>
+                <option value="Canon IXUS 185 Vintage" data-harga="70000">Canon IXUS 185 Vintage (Rp70.000/hari)</option>
+                <option value="Fujifilm FinePix JZ250" data-harga="60000">Fujifilm FinePix JZ250 (Rp60.000/hari)</option>
+                <option value="Nikon Coolpix S3700" data-harga="75000">Nikon Coolpix S3700 (Rp75.000/hari)</option>
+              </select>
+              <span class="error-msg" id="err-kamera"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="paketInput">Paket Kelengkapan *</label>
+              <select id="paketInput" name="paket" required onchange="hitungTotal()">
+                <option value="Unit Only" data-extra="0">Unit Only (+Rp0)</option>
+                <option value="Fullset + Memory &amp; Card Reader" data-extra="15000">Fullset + Memory &amp; Card Reader (+Rp15.000)</option>
+              </select>
+              <span class="error-msg" id="err-paket"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="tanggalMulai">Tanggal Mulai Sewa *</label>
+              <input type="date" id="tanggalMulai" name="tanggalMulai" required>
+              <span class="error-msg" id="err-tanggal"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="durasi">Durasi Sewa (1–14 Hari) *</label>
+              <input type="number" id="durasi" name="durasi" min="1" max="14" value="1" required oninput="hitungTotal()">
+              <span class="error-msg" id="err-durasi"></span>
+            </div>
+
+            <div class="total-summary">
+              <span>Estimasi Total Bayar:</span>
+              <strong id="tampilTotalForm">Rp0</strong>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnKirim">Kirim Pesanan &amp; Simpan</button>
+            <div id="statusBanner" class="status-banner" role="alert"></div>
+          </form>
+        </div>
+
+        <!-- PANEL SIMULASI QRIS -->
+        <aside class="qris-card" aria-label="Simulasi Pembayaran QRIS">
+          <p class="qris-header">QRIS SIMULASI</p>
+          <p class="qris-merchant">LENSA NOSTALGIA DIGICAM<br>NMID: ID2026001122334</p>
+
+          <div class="qris-box">
+            <!-- Kode QR SVG Simulasi -->
+            <svg width="160" height="160" viewBox="0 0 160 160" aria-label="Kode QRIS Simulasi">
+              <rect width="160" height="160" fill="#ffffff"/>
+              <!-- Corner squares -->
+              <rect x="12" y="12" width="38" height="38" fill="none" stroke="#111" stroke-width="6"/>
+              <rect x="22" y="22" width="18" height="18" fill="#111"/>
+              <rect x="110" y="12" width="38" height="38" fill="none" stroke="#111" stroke-width="6"/>
+              <rect x="120" y="22" width="18" height="18" fill="#111"/>
+              <rect x="12" y="110" width="38" height="38" fill="none" stroke="#111" stroke-width="6"/>
+              <rect x="22" y="120" width="18" height="18" fill="#111"/>
+              <!-- Data pattern -->
+              <rect x="62" y="16" width="10" height="10" fill="#111"/>
+              <rect x="82" y="16" width="16" height="10" fill="#111"/>
+              <rect x="62" y="36" width="24" height="10" fill="#111"/>
+              <rect x="16" y="64" width="18" height="10" fill="#111"/>
+              <rect x="44" y="64" width="14" height="22" fill="#111"/>
+              <rect x="68" y="64" width="24" height="24" fill="#8c4a32"/>
+              <rect x="102" y="64" width="14" height="14" fill="#111"/>
+              <rect x="126" y="64" width="22" height="10" fill="#111"/>
+              <rect x="68" y="98" width="12" height="18" fill="#111"/>
+              <rect x="90" y="98" width="26" height="12" fill="#111"/>
+              <rect x="128" y="98" width="18" height="24" fill="#111"/>
+              <rect x="64" y="128" width="20" height="16" fill="#111"/>
+              <rect x="96" y="132" width="18" height="12" fill="#111"/>
+            </svg>
+          </div>
+
+          <p class="qris-amount" id="tampilTotalQris">Rp0</p>
+          <p style="font-size: 0.82rem; color: #c4b5a6;">Scan menggunakan mobile banking atau e-wallet (simulasi tugas).</p>
+
+          <button type="button" class="btn-simulasi-qris" onclick="simulasiBayarQris()">Simulasikan Scan &amp; Bayar</button>
+          <p class="qris-status-text" id="qrisStatusText"></p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STRUKTUR SEMANTIK: FOOTER -->
+  <footer>
+    <p>&copy; 2026 Lensa Nostalgia Digicam Rental • Tugas Proyek1</p>
+  </footer>
+
+  <script>
+    // Set tanggal minimal hari ini pada input date
+    const inputTanggal = document.getElementById('tanggalMulai');
+    const todayStr = new Date().toISOString().split('T')[0];
+    inputTanggal.setAttribute('min', todayStr);
+
+    function formatRupiah(angka) {
+      return 'Rp' + Number(angka).toLocaleString('id-ID');
+    }
+
+    // Interaksi tombol paket pada kartu kamera (mirip pilihan ukuran/suhu di gambar)
+    function pilihPaket(btn) {
+      const card = btn.closest('.camera-card');
+      const semuaPill = card.querySelectorAll('.pill-btn');
+      semuaPill.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+
+      const hargaDasar = Number(card.getAttribute('data-harga'));
+      const hargaExtra = Number(btn.getAttribute('data-extra'));
+      const tombolTambah = card.querySelector('.btn-select-card');
+      tombolTambah.textContent = 'Tambah • ' + formatRupiah(hargaDasar + hargaExtra);
+    }
+
+    // Mengisi formulir otomatis ketika klik tombol "Tambah" di kartu kamera
+    function pilihKamera(btn) {
+      const card = btn.closest('.camera-card');
+      const namaKamera = card.getAttribute('data-kamera');
+      const pillAktif = card.querySelector('.pill-btn.active');
+      const namaPaket = pillAktif ? pillAktif.getAttribute('data-paket') : 'Unit Only';
+
+      document.getElementById('kameraInput').value = namaKamera;
+      document.getElementById('paketInput').value = namaPaket;
+      hitungTotal();
+
+      document.getElementById('pembayaran').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetPilihan() {
+      document.getElementById('kameraInput').value = '';
+      document.getElementById('paketInput').value = 'Unit Only';
+      hitungTotal();
+    }
+
+    // Hitung total biaya otomatis dan perbarui tampilan QRIS
+    function hitungTotal() {
+      const selectKamera = document.getElementById('kameraInput');
+      const selectPaket = document.getElementById('paketInput');
+      const durasi = Number(document.getElementById('durasi').value) || 0;
+
+      const opsiKamera = selectKamera.options[selectKamera.selectedIndex];
+      const hargaKamera = opsiKamera && opsiKamera.dataset.harga ? Number(opsiKamera.dataset.harga) : 0;
+
+      const opsiPaket = selectPaket.options[selectPaket.selectedIndex];
+      const hargaExtra = opsiPaket && opsiPaket.dataset.extra ? Number(opsiPaket.dataset.extra) : 0;
+
+      const total = hargaKamera > 0 && durasi > 0 ? (hargaKamera * durasi) + hargaExtra : 0;
+      document.getElementById('tampilTotalForm').textContent = formatRupiah(total);
+      document.getElementById('tampilTotalQris').textContent = formatRupiah(total);
+    }
+
+    // Simulasi klik bayar QRIS
+    function simulasiBayarQris() {
+      const totalTeks = document.getElementById('tampilTotalQris').textContent;
+      const statusQris = document.getElementById('qrisStatusText');
+      if (totalTeks === 'Rp0') {
+        statusQris.style.color = '#ef9a9a';
+        statusQris.textContent = 'Pilih kamera dan durasi sewa terlebih dahulu.';
+        return;
+      }
+      statusQris.style.color = '#81c784';
+      statusQris.textContent = '✓ Pembayaran QRIS sebesar ' + totalTeks + ' terverifikasi (Simulasi)!';
+    }
+
+    // Validasi sisi klien sebelum dikirim ke Code.gs
+    function validasiForm() {
+      let valid = true;
+      document.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
+
+      const nama = document.getElementById('nama').value.trim();
+      const telepon = document.getElementById('telepon').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const kamera = document.getElementById('kameraInput').value;
+      const tanggalMulai = document.getElementById('tanggalMulai').value;
+      const durasi = Number(document.getElementById('durasi').value);
+
+      if (nama.length < 3) {
+        document.getElementById('err-nama').textContent = 'Nama wajib diisi minimal 3 karakter.';
+        valid = false;
+      }
+
+      if (!/^[0-9]{10,13}$/.test(telepon)) {
+        document.getElementById('err-telepon').textContent = 'Nomor WhatsApp wajib 10–13 digit angka.';
+        valid = false;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('err-email').textContent = 'Masukkan alamat email yang valid.';
+        valid = false;
+      }
+
+      if (!kamera) {
+        document.getElementById('err-kamera').textContent = 'Silakan pilih salah satu kamera digicam.';
+        valid = false;
+      }
+
+      if (!tanggalMulai || tanggalMulai < todayStr) {
+        document.getElementById('err-tanggal').textContent = 'Tanggal mulai wajib diisi dan tidak boleh tanggal lampau.';
+        valid = false;
+      }
+
+      if (isNaN(durasi) || durasi < 1 || durasi > 14) {
+        document.getElementById('err-durasi').textContent = 'Durasi sewa harus antara 1 sampai 14 hari.';
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    // Pengiriman data ke server Google Apps Script
+    document.getElementById('formSewa').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const banner = document.getElementById('statusBanner');
+      banner.className = 'status-banner';
+      banner.textContent = '';
+
+      if (!validasiForm()) {
+        return;
+      }
+
+      const btnKirim = document.getElementById('btnKirim');
+      btnKirim.disabled = true;
+      btnKirim.textContent = 'Menyimpan pesanan...';
+
+      const payload = {
+        nama: document.getElementById('nama').value.trim(),
+        telepon: document.getElementById('telepon').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        kamera: document.getElementById('kameraInput').value,
+        paket: document.getElementById('paketInput').value,
+        tanggalMulai: document.getElementById('tanggalMulai').value,
+        durasi: document.getElementById('durasi').value
+      };
+
+      google.script.run
+        .withSuccessHandler(function(pesanSukses) {
+          banner.className = 'status-banner success';
+          banner.textContent = pesanSukses;
+          document.getElementById('formSewa').reset();
+          document.getElementById('durasi').value = 1;
+          hitungTotal();
+          btnKirim.disabled = false;
+          btnKirim.textContent = 'Kirim Pesanan & Simpan';
+        })
+        .withFailureHandler(function(error) {
+          banner.className = 'status-banner error';
+          banner.textContent = 'Gagal menyimpan: ' + error.message;
+          btnKirim.disabled = false;
+          btnKirim.textContent = 'Kirim Pesanan & Simpan';
+        })
+        .simpanPesanan(payload);
+    });
+  </script>
+</body>
+</html>
