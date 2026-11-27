@@ -1,0 +1,89 @@
+/**
+ * Menampilkan halaman utama web app dengan viewport responsif untuk HP.
+ */
+function doGet() {
+  return HtmlService.createTemplateFromFile('index')
+    .evaluate()
+    .setTitle('Lensa Nostalgia — Rental Kamera Digicam')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+/**
+ * Menyisipkan file HTML/CSS terpisah (misal: style.html) ke dalam index.html.
+ */
+function include(namaFile) {
+  return HtmlService.createHtmlOutputFromFile(namaFile).getContent();
+}
+
+/**
+ * Menerima data dari formulir, melakukan validasi ulang di sisi server,
+ * dan menyimpannya ke tab "Pesanan" di Google Sheets.
+ */
+function simpanPesanan(data) {
+  // 1. Validasi keberadaan data wajib
+  if (!data || !data.nama || !data.telepon || !data.email || !data.kamera || !data.paket || !data.tanggalMulai || !data.durasi) {
+    throw new Error('Semua kolom wajib diisi sebelum mengirim pesanan.');
+  }
+
+  // 2. Validasi nomor WhatsApp (10-13 digit angka)
+  const regexHp = /^[0-9]{10,13}$/;
+  if (!regexHp.test(String(data.telepon).trim())) {
+    throw new Error('Nomor WhatsApp harus terdiri dari 10 hingga 13 digit angka.');
+  }
+
+  // 3. Validasi format email
+  const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!regexEmail.test(String(data.email).trim())) {
+    throw new Error('Format alamat email tidak valid.');
+  }
+
+  // 4. Validasi tanggal mulai (tidak boleh tanggal lampau)
+  const hariIni = new Date();
+  hariIni.setHours(0, 0, 0, 0);
+  const tglSewa = new Date(data.tanggalMulai + 'T00:00:00');
+  if (isNaN(tglSewa.getTime()) || tglSewa < hariIni) {
+    throw new Error('Tanggal mulai sewa tidak boleh tanggal yang sudah lewat.');
+  }
+
+  // 5. Validasi durasi sewa (1 sampai 14 hari)
+  const durasiAngka = Number(data.durasi);
+  if (isNaN(durasiAngka) || durasiAngka < 1 || durasiAngka > 14) {
+    throw new Error('Durasi sewa harus antara 1 hingga 14 hari.');
+  }
+
+  // 6. Hitung ulang harga di server agar aman dari manipulasi klien
+  const daftarHarga = {
+    'Sony Cyber-shot DSC-W830': 65000,
+    'Canon IXUS 185 Vintage': 70000,
+    'Fujifilm FinePix JZ250': 60000,
+    'Nikon Coolpix S3700': 75000
+  };
+  const hargaPerHari = daftarHarga[data.kamera];
+  if (!hargaPerHari) {
+    throw new Error('Pilihan kamera tidak terdaftar.');
+  }
+
+  const biayaTambahan = data.paket === 'Fullset + Memory & Card Reader' ? 15000 : 0;
+  const totalBiaya = (hargaPerHari * durasiAngka) + biayaTambahan;
+
+  // 7. Simpan ke Google Sheets tab "Pesanan"
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('Pesanan');
+  if (!sheet) {
+    throw new Error('Tab sheet bernama "Pesanan" tidak ditemukan. Periksa nama tab di Google Sheets.');
+  }
+
+  sheet.appendRow([
+    new Date(),
+    data.nama.trim(),
+    "'" + String(data.telepon).trim(), // Tanda kutip tunggal agar angka 0 di depan tidak hilang
+    data.email.trim(),
+    data.kamera,
+    data.paket,
+    data.tanggalMulai,
+    durasiAngka,
+    totalBiaya
+  ]);
+
+  return 'Booking berhasil dicatat! Silakan selesaikan pembayaran QRIS untuk mengunci jadwal sewa.';
+}
