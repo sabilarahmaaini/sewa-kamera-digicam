@@ -229,8 +229,3 @@ function simpanPesanan(data) {
     biayaPaket: biayaPaket
   };
 }
-
-
-
-
-
