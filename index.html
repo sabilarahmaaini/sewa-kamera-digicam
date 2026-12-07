@@ -184,13 +184,7 @@
 
             <div class="form-group">
               <label for="kameraInput">Pilihan Kamera Digicam *</label>
-              <select id="kameraInput" required>
-                <option value="">-- Pilih Kamera --</option>
-                <option value="Sony Cyber-shot DSC-W830" data-harga="65000">Sony Cyber-shot DSC-W830 (Rp65.000/hari)</option>
-                <option value="Canon IXUS 185 Vintage" data-harga="70000">Canon IXUS 185 Vintage (Rp70.000/hari)</option>
-                <option value="Fujifilm FinePix JZ250" data-harga="60000">Fujifilm FinePix JZ250 (Rp60.000/hari)</option>
-                <option value="Nikon Coolpix S3700" data-harga="75000">Nikon Coolpix S3700 (Rp75.000/hari)</option>
-              </select>
+              <input type="text" id="kameraInput" placeholder="Pilih kamera dari kartu di atas" readonly required>
               <span class="error-msg" id="err-kamera"></span>
             </div>
 
@@ -225,33 +219,47 @@
               <span class="error-msg" id="err-metode"></span>
             </div>
 
-            <div id="panelQRIS">
-            <strong>QRIS SIMULASI</strong>
-            <p>Ini hanya tampilan contoh, bukan kode pembayaran asli.</p>
-            <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=QRIS-SIMULASI-TIDAK-BISA-DIBAYAR"
-              alt="QRIS simulasi"
-            >
-            <small>BUKAN BUKTI PEMBAYARAN</small>
-          </div>
-
-
             <div id="infoCash" class="payment-info" hidden>
               <strong>Pembayaran Cash / Tunai</strong>
               <p>Pembayaran dilakukan langsung kepada admin. Pesanan akan menunggu konfirmasi admin dan pembayaran belum dianggap lunas.</p>
             </div>
 
             <div id="infoQris" class="payment-info qris-info" hidden>
-              <strong>QRIS — Simulasi Pembayaran</strong>
-              <div class="fake-qr" aria-label="Ilustrasi QRIS simulasi, bukan kode pembayaran asli">
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
+              <div class="qris-header">
+                <h3>Pembayaran QRIS</h3>
+                <p>Scan QR Code untuk melihat simulasi pembayaran</p>
               </div>
-              <p class="simulation-warning">INI HANYA ILUSTRASI — TIDAK DAPAT DIPINDAI ATAU DIGUNAKAN UNTUK MEMBAYAR.</p>
-              <p>Silakan lanjutkan pemesanan. Admin akan memberikan informasi pembayaran setelah mengonfirmasi pesanan.</p>
-            </div>
+             <div class="qris-card">
+
+    <div class="qris-brand">
+      <span>LENSA NOSTALGIA</span>
+      <strong>QRIS</strong>
+    </div>
+
+
+    <div class="qris-code">
+      <div class="qr-pattern">
+        <span class="qr-square qr-one"></span>
+        <span class="qr-square qr-two"></span>
+        <span class="qr-square qr-three"></span>
+        <span class="qr-dots"></span>
+      </div>
+    </div>
+
+    <p class="qris-simulation-label">QR CODE SIMULASI</p>
+    
+    <div class="qris-warning">
+    <strong>Perhatian: QRIS Simulasi</strong>
+    <p>
+      QR Code ini hanya digunakan untuk keperluan demonstrasi website.
+      QR Code tidak dapat dipindai dan tidak bisa digunakan untuk
+      melakukan pembayaran sungguhan.
+    </p>
+  </div>
+
+</div>
+</div>
+              
 
             <div class="total-summary">
               <span>Estimasi Total Sewa</span>
@@ -298,340 +306,235 @@
     <span>Capture your memories, keep the nostalgia.</span>
   </footer>
 
-  <script>
-    const inputTanggal = document.getElementById('tanggalMulai');
-    const formSewa = document.getElementById('formSewa');
-    const metodePembayaran = document.getElementById('metodePembayaran');
+  
+<script>
+  const formSewa = document.getElementById('formSewa');
+  const inputTanggal = document.getElementById('tanggalMulai');
+  const metodePembayaran = document.getElementById('metodePembayaran');
+  const hargaKamera = {
+    'Sony Cyber-shot DSC-W830': 65000,
+    'Canon IXUS 185 Vintage': 70000,
+    'Fujifilm FinePix JZ250': 60000
+  };
 
-    function tanggalLokal() {
-      const sekarang = new Date();
-      return `${sekarang.getFullYear()}-${String(sekarang.getMonth()+1).padStart(2,'0')}-${String(sekarang.getDate()).padStart(2,'0')}`;
-    }
+  function tanggalLokal() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  const todayStr = tanggalLokal();
+  inputTanggal.min = todayStr;
 
-    const todayStr = tanggalLokal();
-    inputTanggal.min = todayStr;
+  function formatRupiah(n) {
+    return 'Rp' + Number(n || 0).toLocaleString('id-ID');
+  }
 
-    function formatRupiah(angka) {
-      return 'Rp' + Number(angka || 0).toLocaleString('id-ID');
-    }
-
-    function pilihPaket(btn) {
-      const card = btn.closest('.camera-card');
-      card.querySelectorAll('.pill-btn').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-
-      const harga = Number(card.dataset.harga) + Number(btn.dataset.extra);
-      card.querySelector('.btn-select-card').textContent = 'Tambah • ' + formatRupiah(harga);
-    }
-
-    function pilihKamera(btn) {
-      const card = btn.closest('.camera-card');
-      const paketAktif = card.querySelector('.pill-btn.active');
-
-      document.getElementById('kameraInput').value = card.dataset.kamera;
-      document.getElementById('paketInput').value = paketAktif ? paketAktif.dataset.paket : 'Unit Only';
-
+  function pilihPaket(btn) {
+    const card = btn.closest('.camera-card');
+    card.querySelectorAll('.pill-btn').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const totalSatuan = Number(card.dataset.harga) + Number(btn.dataset.extra || 0);
+    card.querySelector('.btn-select-card').textContent = 'Tambah • ' + formatRupiah(totalSatuan);
+    if (document.getElementById('kameraInput').value === card.dataset.kamera) {
+      document.getElementById('paketInput').value = btn.dataset.paket;
       hitungTotal();
-      document.getElementById('pemesanan').scrollIntoView({behavior:'smooth'});
     }
+  }
 
-    function resetPilihan(btn) {
-      const card = btn.closest('.camera-card');
+  function pilihKamera(btn) {
+    const card = btn.closest('.camera-card');
+    const paketAktif = card.querySelector('.pill-btn.active');
+    document.getElementById('kameraInput').value = card.dataset.kamera;
+    document.getElementById('paketInput').value = paketAktif ? paketAktif.dataset.paket : 'Unit Only';
+    document.querySelectorAll('.camera-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    hitungTotal();
+    document.getElementById('pemesanan').scrollIntoView({behavior:'smooth'});
+  }
 
-      card.querySelectorAll('.pill-btn').forEach(p => p.classList.remove('active'));
-      card.querySelector('.pill-btn[data-extra="0"]').classList.add('active');
-
+  function resetPilihan(btn) {
+    const card = btn.closest('.camera-card');
+    card.querySelectorAll('.pill-btn').forEach(p => p.classList.remove('active'));
+    const unit = card.querySelector('.pill-btn[data-extra="0"]');
+    if (unit) unit.classList.add('active');
+    card.classList.remove('selected');
+    if (document.getElementById('kameraInput').value === card.dataset.kamera) {
       document.getElementById('kameraInput').value = '';
       document.getElementById('paketInput').value = 'Unit Only';
-
-      card.querySelector('.btn-select-card').textContent =
-        'Tambah • ' + formatRupiah(card.dataset.harga);
-
-      hitungTotal();
     }
+    card.querySelector('.btn-select-card').textContent = 'Tambah • ' + formatRupiah(card.dataset.harga);
+    hitungTotal();
+  }
 
-    function hitungTotal() {
-      const kamera = document.getElementById('kameraInput');
-      const paket = document.getElementById('paketInput');
-      const durasi = Number(document.getElementById('durasi').value);
+  function hitungTotal() {
+    const kamera = document.getElementById('kameraInput').value;
+    const paket = document.getElementById('paketInput').value;
+    const durasi = Number(document.getElementById('durasi').value);
+    const harga = hargaKamera[kamera] || 0;
+    const extra = paket === 'Fullset + Memory & Card Reader' ? 15000 : 0;
+    const total = harga && Number.isInteger(durasi) && durasi > 0 ? harga * durasi + extra : 0;
+    document.getElementById('tampilTotalForm').textContent = formatRupiah(total);
+    document.getElementById('tampilTotalWA').textContent = formatRupiah(total);
+    return total;
+  }
 
-      const harga = Number(kamera.options[kamera.selectedIndex]?.dataset.harga || 0);
-      const extra = Number(paket.options[paket.selectedIndex]?.dataset.extra || 0);
-      const total = harga > 0 && durasi > 0 ? (harga * durasi) + extra : 0;
+  function tampilkanInfoPembayaran() {
+    const metode = metodePembayaran.value;
+    document.getElementById('infoCash').hidden = metode !== 'Cash';
+    document.getElementById('infoQris').hidden = metode !== 'QRIS (Simulasi)';
+  }
 
-      document.getElementById('tampilTotalForm').textContent = formatRupiah(total);
-      document.getElementById('tampilTotalWA').textContent = formatRupiah(total);
-      return total;
-    }
+  function validasiForm() {
+    let valid = true;
+    document.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
+    const nama = document.getElementById('nama').value.trim();
+    const telepon = document.getElementById('telepon').value.replace(/\D/g, '');
+    const email = document.getElementById('email').value.trim();
+    const kamera = document.getElementById('kameraInput').value;
+    const tanggal = inputTanggal.value;
+    const durasi = Number(document.getElementById('durasi').value);
+    const metode = metodePembayaran.value;
 
-    function tampilkanInfoPembayaran() {
-      const metode = metodePembayaran.value;
-      document.getElementById('infoCash').hidden = metode !== 'Cash';
-      document.getElementById('infoQris').hidden = metode !== 'QRIS (Simulasi)';
-    }
+    if (nama.length < 3) { document.getElementById('err-nama').textContent = 'Nama minimal 3 karakter.'; valid = false; }
+    if (!/^[0-9]{10,13}$/.test(telepon)) { document.getElementById('err-telepon').textContent = 'Nomor WhatsApp harus 10–13 digit angka.'; valid = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('err-email').textContent = 'Masukkan alamat email yang valid.'; valid = false; }
+    if (!kamera || !hargaKamera[kamera]) { document.getElementById('err-kamera').textContent = 'Pilih kamera melalui tombol Tambah pada kartu kamera.'; valid = false; }
+    if (!tanggal || tanggal < todayStr) { document.getElementById('err-tanggal').textContent = 'Tanggal sewa tidak boleh kosong atau tanggal lampau.'; valid = false; }
+    if (!Number.isInteger(durasi) || durasi < 1 || durasi > 14) { document.getElementById('err-durasi').textContent = 'Durasi sewa harus 1 sampai 14 hari.'; valid = false; }
+    if (!metode) { document.getElementById('err-metode').textContent = 'Silakan pilih metode pembayaran.'; valid = false; }
+    return valid;
+  }
 
-    function validasiForm() {
-      let valid = true;
+  function teksBaris(ctx, label, value, y, width) {
+    const left = 75, maxWidth = width - 150;
+    ctx.textAlign = 'left';
+    ctx.font = 'bold 22px Arial'; ctx.fillStyle = '#59483c';
+    ctx.fillText(label, left, y);
+    ctx.font = '22px Arial'; ctx.fillStyle = '#342921';
+    let line = '', yy = y + 34;
+    String(value).split(' ').forEach(word => {
+      const next = line ? line + ' ' + word : word;
+      if (ctx.measureText(next).width > maxWidth && line) {
+        ctx.fillText(line, left, yy); yy += 30; line = word;
+      } else line = next;
+    });
+    if (line) ctx.fillText(line, left, yy);
+    return yy + 35;
+  }
 
-      document.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
+  function buatBuktiPNG(data, hasil) {
+    return new Promise((resolve, reject) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200; canvas.height = 1500;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return reject(new Error('Browser tidak mendukung pembuatan gambar.'));
+      ctx.fillStyle = '#f5efe6'; ctx.fillRect(0,0,1200,1500);
+      ctx.fillStyle = '#3b312b'; ctx.fillRect(0,0,1200,230);
+      ctx.textAlign = 'center'; ctx.fillStyle = '#e2bd9a'; ctx.font = 'bold 28px Georgia';
+      ctx.fillText('LENSA NOSTALGIA.CAM',600,75);
+      ctx.fillStyle = '#fffdf9'; ctx.font = 'bold 42px Georgia'; ctx.fillText('BUKTI PEMESANAN',600,145);
+      ctx.fillStyle = '#d9c8b7'; ctx.font = '22px Arial'; ctx.fillText('RENTAL KAMERA DIGICAM',600,185);
+      ctx.fillStyle = '#fffdf9'; ctx.fillRect(55,265,1090,1080);
+      ctx.strokeStyle = '#ded1c1'; ctx.lineWidth = 3; ctx.strokeRect(55,265,1090,1080);
+      let y = 330;
+      y = teksBaris(ctx,'Nomor Pesanan',hasil.orderId,y,1200);
+      y = teksBaris(ctx,'Tanggal dibuat',new Date().toLocaleString('id-ID'),y,1200);
+      y = teksBaris(ctx,'Nama penyewa',data.nama,y,1200);
+      y = teksBaris(ctx,'Nomor WhatsApp',data.telepon,y,1200);
+      y = teksBaris(ctx,'Email',data.email,y,1200);
+      y = teksBaris(ctx,'Kamera',data.kamera,y,1200);
+      y = teksBaris(ctx,'Paket',data.paket,y,1200);
+      y = teksBaris(ctx,'Tanggal mulai',data.tanggalMulai,y,1200);
+      y = teksBaris(ctx,'Durasi sewa',data.durasi + ' hari',y,1200);
+      y = teksBaris(ctx,'Metode pembayaran',data.metodePembayaran,y,1200);
+      y = teksBaris(ctx,'Total biaya',formatRupiah(hasil.total),y,1200);
+      y = teksBaris(ctx,'Status pesanan',hasil.statusPesanan,y,1200);
+      teksBaris(ctx,'Status pembayaran',hasil.statusPembayaran,y,1200);
+      ctx.textAlign = 'center'; ctx.fillStyle = '#8c4a32'; ctx.font = 'bold 22px Arial';
+      ctx.fillText('BUKTI INI BUKAN BUKTI PEMBAYARAN LUNAS',600,1400);
+      ctx.fillStyle = '#817367'; ctx.font = '18px Arial';
+      ctx.fillText('Pembayaran menunggu konfirmasi dan verifikasi admin.',600,1440);
+      canvas.toBlob(blob => {
+        if (!blob) return reject(new Error('Gagal membuat gambar PNG.'));
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'Bukti-Pesanan-' + hasil.orderId + '.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        resolve();
+      },'image/png');
+    });
+  }
 
-      const nama = document.getElementById('nama').value.trim();
-      const telepon = document.getElementById('telepon').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const kamera = document.getElementById('kameraInput').value;
-      const tanggal = inputTanggal.value;
-      const durasi = Number(document.getElementById('durasi').value);
-      const metode = metodePembayaran.value;
+  formSewa.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const banner = document.getElementById('statusBanner');
+    const tombol = document.getElementById('btnKirim');
+    const hasilPesanan = document.getElementById('hasilPesanan');
+    const linkWA = document.getElementById('linkWhatsApp');
+    const waStatus = document.getElementById('waStatus');
+    banner.className = 'status-banner'; banner.textContent = '';
+    if (!validasiForm()) return;
 
-      if (nama.length < 3) {
-        document.getElementById('err-nama').textContent = 'Nama minimal 3 karakter.';
-        valid = false;
-      }
+    const dataPesanan = {
+      nama: document.getElementById('nama').value.trim(),
+      telepon: document.getElementById('telepon').value.replace(/\D/g,''),
+      email: document.getElementById('email').value.trim(),
+      kamera: document.getElementById('kameraInput').value,
+      paket: document.getElementById('paketInput').value,
+      tanggalMulai: inputTanggal.value,
+      durasi: document.getElementById('durasi').value,
+      metodePembayaran: metodePembayaran.value
+    };
 
-      if (!/^[0-9]{10,13}$/.test(telepon)) {
-        document.getElementById('err-telepon').textContent = 'Nomor WhatsApp harus 10–13 digit angka.';
-        valid = false;
-      }
+    // Buka tab saat klik pengguna agar browser tidak mudah memblokir WhatsApp.
+    const tabWA = window.open('about:blank', '_blank');
+    tombol.disabled = true; tombol.textContent = 'Menyimpan pesanan...';
+    hasilPesanan.hidden = true; waStatus.textContent = 'Status: sedang menyimpan pesanan.';
 
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        document.getElementById('err-email').textContent = 'Masukkan alamat email yang valid.';
-        valid = false;
-      }
-
-      if (!kamera) {
-        document.getElementById('err-kamera').textContent = 'Silakan pilih kamera.';
-        valid = false;
-      }
-
-      if (!tanggal || tanggal < todayStr) {
-        document.getElementById('err-tanggal').textContent = 'Tanggal sewa tidak boleh kosong atau tanggal lampau.';
-        valid = false;
-      }
-
-      if (!Number.isInteger(durasi) || durasi < 1 || durasi > 14) {
-        document.getElementById('err-durasi').textContent = 'Durasi sewa harus 1 sampai 14 hari.';
-        valid = false;
-      }
-
-      if (!metode) {
-        document.getElementById('err-metode').textContent = 'Silakan pilih metode pembayaran.';
-        valid = false;
-      }
-
-      return valid;
-    }
-
-    function teksBaris(ctx, label, value, y, canvasWidth) {
-      const left = 75;
-      const right = canvasWidth - 75;
-      const maxWidth = right - left;
-      ctx.font = 'bold 22px Arial';
-      ctx.fillStyle = '#59483c';
-      ctx.fillText(label, left, y);
-
-      ctx.font = '22px Arial';
-      ctx.fillStyle = '#342921';
-
-      const words = String(value).split(' ');
-      let line = '';
-      let yy = y + 34;
-
-      words.forEach(word => {
-        const test = line ? line + ' ' + word : word;
-        if (ctx.measureText(test).width > maxWidth && line) {
-          ctx.fillText(line, left, yy);
-          yy += 30;
-          line = word;
-        } else {
-          line = test;
-        }
-      });
-
-      if (line) ctx.fillText(line, left, yy);
-      return yy + 35;
-    }
-
-    function buatBuktiPNG(data, hasil) {
-      return new Promise((resolve, reject) => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 1200;
-        canvas.height = 1500;
-
-        const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          reject(new Error('Browser tidak mendukung pembuatan gambar.'));
+    google.script.run
+      .withSuccessHandler(async function(hasil) {
+        if (!hasil || !hasil.ok || !hasil.whatsappUrl) {
+          if (tabWA) tabWA.close();
+          banner.className = 'status-banner error';
+          banner.textContent = 'Data kembali dari server tidak lengkap. Periksa fungsi simpanPesanan.';
+          tombol.disabled = false; tombol.textContent = 'Simpan Bukti Pesanan (PNG)';
+          waStatus.textContent = 'Status: pesanan belum berhasil disimpan.';
           return;
         }
+        document.getElementById('orderIdTampil').textContent = 'Nomor Pesanan: ' + hasil.orderId;
+        document.getElementById('statusPesananTampil').textContent = 'Status pesanan: ' + hasil.statusPesanan;
+        document.getElementById('statusPembayaranTampil').textContent = 'Status pembayaran: ' + hasil.statusPembayaran;
+        linkWA.href = hasil.whatsappUrl;
+        hasilPesanan.hidden = false;
+        waStatus.textContent = 'Status: pesanan tersimpan. Lanjutkan konfirmasi melalui WhatsApp.';
+        if (tabWA) tabWA.location.href = hasil.whatsappUrl;
 
-        ctx.fillStyle = '#f5efe6';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = '#3b312b';
-        ctx.fillRect(0, 0, canvas.width, 230);
-
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#e2bd9a';
-        ctx.font = 'bold 28px Georgia';
-        ctx.fillText('LENSA NOSTALGIA.CAM', 600, 75);
-
-        ctx.fillStyle = '#fffdf9';
-        ctx.font = 'bold 42px Georgia';
-        ctx.fillText('BUKTI PEMESANAN', 600, 145);
-
-        ctx.fillStyle = '#d9c8b7';
-        ctx.font = '22px Arial';
-        ctx.fillText('RENTAL KAMERA DIGICAM', 600, 185);
-
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#fffdf9';
-        ctx.fillRect(55, 265, 1090, 1080);
-
-        ctx.strokeStyle = '#ded1c1';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(55, 265, 1090, 1080);
-
-        let y = 330;
-        y = teksBaris(ctx, 'Nomor Pesanan', hasil.orderId, y, canvas.width);
-        y = teksBaris(ctx, 'Tanggal dibuat', new Date().toLocaleString('id-ID'), y, canvas.width);
-        y += 10;
-        y = teksBaris(ctx, 'Nama penyewa', data.nama, y, canvas.width);
-        y = teksBaris(ctx, 'Nomor WhatsApp', data.telepon, y, canvas.width);
-        y = teksBaris(ctx, 'Email', data.email, y, canvas.width);
-        y += 10;
-        y = teksBaris(ctx, 'Kamera', data.kamera, y, canvas.width);
-        y = teksBaris(ctx, 'Paket', data.paket, y, canvas.width);
-        y = teksBaris(ctx, 'Tanggal mulai', data.tanggalMulai, y, canvas.width);
-        y = teksBaris(ctx, 'Durasi sewa', data.durasi + ' hari', y, canvas.width);
-        y = teksBaris(ctx, 'Metode pembayaran', data.metodePembayaran, y, canvas.width);
-        y += 10;
-        y = teksBaris(ctx, 'Total biaya', formatRupiah(hasil.total), y, canvas.width);
-        y = teksBaris(ctx, 'Status pesanan', 'Menunggu Konfirmasi Admin', y, canvas.width);
-        y = teksBaris(ctx, 'Status pembayaran', 'Menunggu Pembayaran', y, canvas.width);
-
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#8c4a32';
-        ctx.font = 'bold 22px Arial';
-        ctx.fillText('BUKTI INI BUKAN BUKTI PEMBAYARAN LUNAS', 600, 1400);
-
-        ctx.fillStyle = '#817367';
-        ctx.font = '18px Arial';
-        ctx.fillText('Pembayaran menunggu konfirmasi dan verifikasi admin.', 600, 1440);
-
-        canvas.toBlob(blob => {
-          if (!blob) {
-            reject(new Error('Gagal membuat gambar PNG.'));
-            return;
-          }
-
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = 'Bukti-Pesanan-' + hasil.orderId + '.png';
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-
-          setTimeout(() => URL.revokeObjectURL(url), 2000);
-          resolve();
-        }, 'image/png');
-      });
-    }
-
-    formSewa.addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      const banner = document.getElementById('statusBanner');
-      const tombol = document.getElementById('btnKirim');
-      const hasilPesanan = document.getElementById('hasilPesanan');
-      const linkWA = document.getElementById('linkWhatsApp');
-      const waStatus = document.getElementById('waStatus');
-
-      banner.className = 'status-banner';
-      banner.textContent = '';
-
-      if (!validasiForm()) return;
-
-      const dataPesanan = {
-        nama: document.getElementById('nama').value.trim(),
-        telepon: document.getElementById('telepon').value.trim(),
-        email: document.getElementById('email').value.trim(),
-        kamera: document.getElementById('kameraInput').value,
-        paket: document.getElementById('paketInput').value,
-        tanggalMulai: inputTanggal.value,
-        durasi: document.getElementById('durasi').value,
-        metodePembayaran: metodePembayaran.value
-      };
-
-      tombol.disabled = true;
-      tombol.textContent = 'Menyimpan pesanan...';
-      hasilPesanan.hidden = true;
-      waStatus.textContent = 'Status: sedang menyimpan pesanan.';
-
-      google.script.run
-        .withSuccessHandler(async function(hasil) {
-          if (!hasil || !hasil.ok || !hasil.whatsappUrl) {
-            banner.className = 'status-banner error';
-            banner.textContent = hasil && hasil.message ? hasil.message : 'Pesanan belum berhasil disimpan.';
-            tombol.disabled = false;
-            tombol.textContent = 'Simpan Bukti Pesanan (PNG)';
-            waStatus.textContent = 'Status: pesanan belum berhasil disimpan.';
-            return;
-          }
-
-          document.getElementById('orderIdTampil').textContent =
-            'Nomor Pesanan: ' + hasil.orderId;
-          document.getElementById('statusPesananTampil').textContent =
-            'Status pesanan: ' + hasil.statusPesanan;
-          document.getElementById('statusPembayaranTampil').textContent =
-            'Status pembayaran: ' + hasil.statusPembayaran;
-
-          linkWA.href = hasil.whatsappUrl;
-          hasilPesanan.hidden = false;
-          waStatus.textContent = 'Status: pesanan tersimpan. Menunggu konfirmasi admin.';
-
-          try {
-            await buatBuktiPNG(dataPesanan, hasil);
-            banner.className = 'status-banner success';
-            banner.textContent = 'Pesanan berhasil disimpan dan bukti PNG berhasil diunduh. Pembayaran belum lunas; silakan tunggu konfirmasi admin.';
-          } catch (err) {
-            banner.className = 'status-banner success';
-            banner.textContent = 'Pesanan berhasil disimpan, tetapi PNG gagal dibuat. Hubungi admin melalui tautan WhatsApp.';
-          }
-
-          tombol.textContent = 'Pesanan Berhasil Disimpan';
-          tombol.disabled = true;
-        })
-        .withFailureHandler(function(error) {
-          banner.className = 'status-banner error';
-          banner.textContent = 'Terjadi kesalahan: ' + (error && error.message ? error.message : error);
-          tombol.disabled = false;
-          tombol.textContent = 'Simpan Bukti Pesanan (PNG)';
-          waStatus.textContent = 'Status: gagal menyimpan pesanan.';
-        })
-        .simpanPesanan(dataPesanan);
-    });
-
-    document.getElementById('kameraInput').addEventListener('change', hitungTotal);
-    document.getElementById('paketInput').addEventListener('change', hitungTotal);
-    document.getElementById('durasi').addEventListener('input', hitungTotal);
-    metodePembayaran.addEventListener('change', tampilkanInfoPembayaran);
-
-    hitungTotal();
-    tampilkanInfoPembayaran();
-    
-    document.querySelectorAll('input[name="metodePembayaran"]').forEach(input => {
-  input.addEventListener('change', function () {
-    const panel = document.getElementById('panelQRIS');
-
-    if (panel) {
-      panel.style.display = this.value.toUpperCase() === 'QRIS'
-        ? 'block'
-        : 'none';
-    }
+        try {
+          await buatBuktiPNG(dataPesanan, hasil);
+          banner.className = 'status-banner success';
+          banner.textContent = 'Pesanan berhasil disimpan. Bukti PNG diunduh. Lanjutkan pengiriman detail melalui WhatsApp jika belum terbuka.';
+        } catch (err) {
+          banner.className = 'status-banner success';
+          banner.textContent = 'Pesanan berhasil disimpan. Bukti PNG gagal dibuat; gunakan tombol WhatsApp untuk konfirmasi.';
+        }
+        tombol.disabled = false; tombol.textContent = 'Simpan Pesanan Lagi';
+      })
+      .withFailureHandler(function(error) {
+        if (tabWA) tabWA.close();
+        banner.className = 'status-banner error';
+        banner.textContent = 'Gagal menyimpan: ' + (error && error.message ? error.message : error);
+        tombol.disabled = false; tombol.textContent = 'Simpan Bukti Pesanan (PNG)';
+        waStatus.textContent = 'Status: gagal menyimpan pesanan.';
+      })
+      .simpanPesanan(dataPesanan);
   });
-});
 
-  </script>
+  document.getElementById('paketInput').addEventListener('change', hitungTotal);
+  document.getElementById('durasi').addEventListener('input', hitungTotal);
+  metodePembayaran.addEventListener('change', tampilkanInfoPembayaran);
+  hitungTotal();
+  tampilkanInfoPembayaran();
+</script>
 </body>
 </html>
 
