@@ -790,20 +790,193 @@
       font-size: 1.6rem;
     }
   }
-  #panelQRIS {
-  display: none;
-  text-align: center;
-  margin-top: 18px;
-  padding: 18px;
-  background: #fff;
-  border: 1px solid #e5d8c5;
-  border-radius: 12px;
+  
+/* ===== TAMPILAN PEMBAYARAN QRIS SIMULASI ===== */
+
+.qris-info {
+  margin-top: 20px;
+  padding: 20px;
+  background: #fffaf0;
+  border: 1px solid #e5d5b8;
+  border-radius: 15px;
 }
 
-#panelQRIS img {
-  width: 190px;
-  height: 190px;
-  object-fit: contain;
-  margin: 12px auto;
+.qris-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.qris-header h3 {
+  color: #704b2b;
+  margin-bottom: 6px;
+}
+
+.qris-header p {
+  color: #8b735b;
+  font-size: 13px;
+}
+
+.qris-card {
+  max-width: 330px;
+  margin: 0 auto;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e5e0d5;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.qris-brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #704b2b;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.qris-brand strong {
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.qris-code {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 12px;
+  padding: 10px;
+  background: white;
+  border: 5px solid #eee8dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.qr-pattern {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  background:
+    repeating-conic-gradient(#222 0% 25%, white 0% 50%)
+    0 0 / 14px 14px;
+}
+
+.qr-square {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  background: white;
+  border: 7px solid #222;
+  outline: 3px solid white;
+  box-shadow: inset 0 0 0 5px #222;
+  z-index: 2;
+}
+
+.qr-one {
+  top: 0;
+  left: 0;
+}
+
+.qr-two {
+  top: 0;
+  right: 0;
+}
+
+.qr-three {
+  bottom: 0;
+  left: 0;
+}
+
+.qr-dots {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  right: 25px;
+  bottom: 25px;
+  background: #222;
+}
+
+.qris-simulation-label {
+  color: #a46b2c;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.qris-nominal,
+.qris-order {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0;
+  border-top: 1px solid #eee8dc;
+}
+
+.qris-nominal span,
+.qris-order span {
+  color: #8b735b;
+  font-size: 12px;
+}
+
+.qris-nominal strong {
+  color: #704b2b;
+  font-size: 23px;
+}
+
+.qris-order strong {
+  color: #493522;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.qris-instruction {
+  margin-top: 20px;
+  color: #604a35;
+}
+
+.qris-instruction h4 {
+  margin-bottom: 10px;
+}
+
+.qris-instruction ol {
+  padding-left: 22px;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.qris-warning {
+  margin-top: 18px;
+  padding: 14px;
+  background: #fff0d9;
+  border: 1px solid #e9c58f;
+  border-radius: 10px;
+  color: #79501f;
+  font-size: 13px;
+}
+
+.qris-warning strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.qris-warning p {
+  margin: 0;
+  line-height: 1.6;
+}
+[hidden] {
+  display: none !important;
+}
+
+
+/* Penanda kamera yang sedang dipilih */
+.camera-card.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(195,147,107,0.25);
+}
+.form-group input[readonly] {
+  background: #eee5d9;
+  cursor: default;
 }
 </style>
